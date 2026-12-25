@@ -9,7 +9,7 @@ An app install does not preserve the invite; revisit this link or paste the code
 
 - Android package: com.panchigi (client ProjectSettings). Public Play lookup returned 404 on 2026-10-23.
 - iOS team and bundle: XF5CMG6QGW.com.panchigi (client ProjectSettings). Apple KR lookup returned resultCount 0.
-- Both store buttons deliberately say 곧 출시돼요. No App Store numeric ID was invented.
+- The Google Play button opens the public listing (since 2026-12-26). The App Store button says 곧 출시돼요 until the iOS app is released.
 - assetlinks.json currently contains the locally read Windows debug signing certificate only.
 - TODO BEFORE PUBLICATION: add the Play App Signing SHA-256 from Play Console > App integrity/App signing;
   local upload/debug keys do not establish trust for Play-installed apps. An upload certificate was not available locally.

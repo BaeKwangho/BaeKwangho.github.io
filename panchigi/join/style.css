@@ -24,7 +24,9 @@ button:disabled { cursor: default; }
 .secondary:disabled { opacity: .5; }
 .install { padding-top: 24px; }
 .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.stores button { min-height: 74px; border: 1px solid #c9b58b; border-radius: 16px; color: #66543a; background: #f2e8cf; font: inherit; padding: 12px 6px; }
+.stores button, .stores a { min-height: 74px; border: 1px solid #c9b58b; border-radius: 16px; color: #66543a; background: #f2e8cf; font: inherit; padding: 12px 6px; }
+.stores a { display: grid; align-content: center; background: #086a67; border: 2px solid #07504e; color: #fff9ea; text-decoration: none; }
+.stores a:hover { background: #075b58; }
 .stores span { display: block; margin-top: 7px; font-size: 13px; }
 .install p, .footnote, noscript { display: block; font-size: 13px; line-height: 1.8; color: #6a5842; }
 .footnote { margin: 24px 0 0; }
