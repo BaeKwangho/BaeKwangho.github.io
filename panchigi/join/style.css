@@ -30,5 +30,6 @@ button:disabled { cursor: default; }
 .stores span { display: block; margin-top: 7px; font-size: 13px; }
 .install p, .footnote, noscript { display: block; font-size: 13px; line-height: 1.8; color: #6a5842; }
 .footnote { margin: 24px 0 0; }
+:lang(en) .install p, :lang(en) .footnote { white-space: pre-line; }
 footer { text-align: center; font-size: 12px; margin: 24px auto 0; color: #4a2d19; background: #fff8e5e8; border-radius: 20px; width: fit-content; padding: 8px 18px; }
 @media (max-width: 420px) { body { padding: 16px 12px; } .content { padding: 0 22px 24px; } .invitation { border-radius: 23px; } }
