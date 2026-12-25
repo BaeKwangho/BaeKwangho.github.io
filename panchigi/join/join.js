@@ -1,5 +1,16 @@
 'use strict';
 (() => {
+  // One address for every phone (installed apps only accept this path), so the words follow the phone's language.
+  const korean = /^ko\b/i.test(navigator.language || 'ko');
+  const say = (ko, en) => korean ? ko : en;
+  if (!korean) {
+    document.documentElement.lang = 'en';
+    document.title = 'Let’s play Panchigi! · Friend invite';
+    for (const node of document.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+    const hero = document.querySelector('[data-en-src]');
+    hero.alt = hero.dataset.enAlt;
+    hero.src = hero.dataset.enSrc;
+  }
   const status = document.getElementById('status');
   const open = document.getElementById('open-app');
   const copy = document.getElementById('copy-code');
@@ -12,7 +23,8 @@
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value) &&
     value !== '00000000-0000-0000-0000-000000000000';
   if (!valid) {
-    status.textContent = '초대 코드가 올바르지 않아요. 친구에게 새 링크를 부탁해 주세요.';
+    status.textContent = say('초대 코드가 올바르지 않아요. 친구에게 새 링크를 부탁해 주세요.',
+      'This invite code is not valid. Ask your friend for a new link.');
     return;
   }
   const code = value.toLowerCase();
@@ -21,18 +33,18 @@
   open.href = scheme;
   open.setAttribute('aria-disabled', 'false');
   copy.disabled = false;
-  status.textContent = '앱이 열리지 않으면 위 버튼을 눌러 주세요.';
+  status.textContent = say('앱이 열리지 않으면 위 버튼을 눌러 주세요.', 'If the app does not open, tap the button above.');
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code);
-      copy.textContent = '복사했어요!';
+      copy.textContent = say('복사했어요!', 'Copied!');
     } catch (_) {
       // Local/file render and older in-app browsers may lack the clipboard API.
       const input = document.createElement('textarea');
       input.value = code; input.setAttribute('readonly', '');
       document.body.appendChild(input); input.select();
       const copied = document.execCommand('copy'); input.remove();
-      copy.textContent = copied ? '복사했어요!' : '코드를 길게 눌러 복사해 주세요';
+      copy.textContent = copied ? say('복사했어요!', 'Copied!') : say('코드를 길게 눌러 복사해 주세요', 'Press and hold the code to copy it');
     }
   });
   // One attempt only; there is no redirect loop and no code sent to a third party.
