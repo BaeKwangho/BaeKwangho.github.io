@@ -40,6 +40,12 @@ Mobile versions with diagnostics enabled use Sentry to send errors and crashes, 
 
 The app filters error reports so that account IDs, email addresses, names, authentication tokens and IP addresses are not included, and it is set not to send screenshots, screen structure or performance traces. We cannot guarantee that filtering removes all personal information. The diagnostics service may process connection information needed for communication. Turning this setting off does not affect communication with the game server or diagnostic information processed by the ads SDK.
 
+### Usage records
+
+From app version 0.17.0, the app sends anonymous usage records through Google Analytics for Firebase: app starts and time in the app, tutorial completion, stage starts and results, the type and result of online matches, when features open, the steps of rewarded ads, which coin design was bought, and the app version, OS and device model, approximate region such as country, and a random identifier for each installation. We use them to fix difficult parts and improve the game, not for advertising. Usage records do not include account IDs, email addresses, nicknames or advertising identifiers.
+
+If you turn off "Send diagnostics" in Settings, usage records stop as well. If you turn it on again, sending resumes the next time you start the app. In regions where an ad consent form is required, usage records are sent only after you consent.
+
 ### Information stored on your device
 
 Settings, cached progress and local game records are stored in the app's storage on your device. Progress saved through the server connection is also stored on the server as described above.
@@ -57,6 +63,7 @@ We use the following external services to the extent needed to provide the game.
 - **Amazon Web Services (AWS)**: running the game API and online matches, storing game accounts, progress, rewards, match records and replays, and processing operation logs. Storage is set up in the Seoul region (ap-northeast-2).
 - **Google AdMob / UMP**: ad delivery and measurement, consent management, and the identifiers, interactions and diagnostic information needed to verify ad rewards.
 - **Sentry**: the diagnostic information above and a random identifier for each installation.
+- **Google Analytics for Firebase / BigQuery**: collecting, analyzing and storing the usage records above. BigQuery storage is set up in the Seoul region; Google Analytics may process data in other countries.
 
 **Our game server is in South Korea, so if you play from another country, your game information is transferred to and stored in South Korea.** Information sent to external services may also be processed in other countries, depending on where those services operate and on their privacy practices. Even if you do not choose rewarded ads, turn off diagnostics, or do not sign in with Google or Apple, guest play that uses the server connection still uses Firebase anonymous authentication and server storage.
 
@@ -73,6 +80,8 @@ Temporary rooms and regular match states expire after 1 day. Replays expire 7 da
 When a signed-in account is permanently deleted, match results shared with opponents may be kept for those players with the link to you removed or replaced by a random identifier. When guest records are deleted or expire, personal progress and authentication data are cleaned up, while match states and replays already shared may remain until their normal expiry. Server backups may be kept for recovery for up to 35 days and cannot be accessed from the app. Firebase states that it can take up to 180 days to remove authentication data from its live and backup systems after deletion begins. This does not mean that the deleted account can still be used during that time.
 
 Ad and diagnostic information already sent is subject to the retention and deletion policies of each provider. Sentry diagnostics use an identifier for each installation, so they are not deleted together with your game account. Please send related deletion requests to the address below. Inquiries are processed as far as needed to verify and answer them. Local data left on your device and separate backups can be removed with your device's app data settings.
+
+Usage records are kept in BigQuery for 60 days. Google Analytics is set to keep event records for 2 months and information tied to the installation identifier for up to 14 months after the last use. Usage records are not linked to your game account, so they are not deleted together with it.
 
 ## 05 Security
 
