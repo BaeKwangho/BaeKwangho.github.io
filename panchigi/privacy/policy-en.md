@@ -2,7 +2,7 @@
 
 This page explains what information Panchigi processes while you play and how it is handled.
 
-Last updated · November 6, 2026 (English version added December 25, 2026)
+Last updated · December 26, 2026
 
 ## 01 Scope
 
@@ -46,6 +46,10 @@ From app version 0.17.0, the app sends anonymous usage records through Google An
 
 If you turn off "Send diagnostics" in Settings, usage records stop as well. If you turn it on again, sending resumes the next time you start the app. In regions where an ad consent form is required, usage records are sent only after you consent.
 
+### In-app purchases
+
+When you buy Pang, we process the store's order number, product, price and currency, and the time and status of the purchase, cancellation or refund, linked to your game account identifier. We use them to deliver Pang, handle refunds and support requests, prevent fraudulent payments and keep the transaction records the law requires. Payment details such as card numbers are handled by Google or Apple; Panchigi never receives them.
+
 ### Information stored on your device
 
 Settings, cached progress and local game records are stored in the app's storage on your device. Progress saved through the server connection is also stored on the server as described above.
@@ -64,10 +68,12 @@ We use the following external services to the extent needed to provide the game.
 - **Google AdMob / UMP**: ad delivery and measurement, consent management, and the identifiers, interactions and diagnostic information needed to verify ad rewards.
 - **Sentry**: the diagnostic information above and a random identifier for each installation.
 - **Google Analytics for Firebase / BigQuery**: collecting, analyzing and storing the usage records above. BigQuery storage is set up in the Seoul region; Google Analytics may process data in other countries.
+- **RevenueCat** (RevenueCat, Inc., USA): confirming purchases and refund status, using your game account identifier, purchase history, app and device information such as app version, OS and language, and your country. Sent over an encrypted connection when the shop loads Pang prices or you buy, and kept and deleted under RevenueCat's own rules.
+- **Google Play / Apple App Store**: payment, cancellation and refunds for Pang.
 
 **Our game server is in South Korea, so if you play from another country, your game information is transferred to and stored in South Korea.** Information sent to external services may also be processed in other countries, depending on where those services operate and on their privacy practices. Even if you do not choose rewarded ads, turn off diagnostics, or do not sign in with Google or Apple, guest play that uses the server connection still uses Firebase anonymous authentication and server storage.
 
-See: [Google Privacy Policy](https://policies.google.com/privacy), [Privacy and Security in Firebase](https://firebase.google.com/support/privacy), [Apple Privacy Policy](https://www.apple.com/legal/privacy/), [AWS Privacy Notice](https://aws.amazon.com/privacy/), [Sentry Privacy Policy](https://sentry.io/privacy/), [How Google uses information in advertising](https://policies.google.com/technologies/ads).
+See: [Google Privacy Policy](https://policies.google.com/privacy), [Privacy and Security in Firebase](https://firebase.google.com/support/privacy), [Apple Privacy Policy](https://www.apple.com/legal/privacy/), [AWS Privacy Notice](https://aws.amazon.com/privacy/), [Sentry Privacy Policy](https://sentry.io/privacy/), [RevenueCat Privacy Policy](https://www.revenuecat.com/privacy), [How Google uses information in advertising](https://policies.google.com/technologies/ads).
 
 ## 04 Retention and deletion
 
@@ -82,6 +88,8 @@ When a signed-in account is permanently deleted, match results shared with oppon
 Ad and diagnostic information already sent is subject to the retention and deletion policies of each provider. Sentry diagnostics use an identifier for each installation, so they are not deleted together with your game account. Please send related deletion requests to the address below. Inquiries are processed as far as needed to verify and answer them. Local data left on your device and separate backups can be removed with your device's app data settings.
 
 Usage records are kept in BigQuery for 60 days. Google Analytics is set to keep event records for 2 months and information tied to the installation identifier for up to 14 months after the last use. Usage records are not linked to your game account, so they are not deleted together with it.
+
+Purchase records are kept for 5 years, as the Korean Act on Consumer Protection in Electronic Commerce requires. If you delete your account, these records are kept apart from your other information for that period and then destroyed. A guest account that still holds purchased Pang is not deleted automatically after 180 days without use.
 
 ## 05 Security
 

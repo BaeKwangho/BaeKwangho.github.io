@@ -2,7 +2,7 @@
 
 판치기: 몽이의 골목왕 도전
 
-최종 수정일 · 2026년 11월 6일
+최종 수정일 · 2026년 12월 26일
 
 ## 01 적용 범위
 
@@ -46,6 +46,10 @@ Google 로그인에는 Google 계정 식별 정보, 이메일 주소, 표시 이
 
 설정에서 ‘진단 데이터 보내기’를 끄면 이용 기록 전송도 함께 중단합니다. 다시 켜면 다음 실행부터 전송합니다. 광고 동의 화면이 필요한 지역에서는 동의한 뒤에만 이용 기록을 보냅니다.
 
+### 유료 결제
+
+팡을 구매하면 스토어의 주문 번호, 상품, 금액과 통화, 구매·취소·환불 시각과 상태를 게임 계정 식별자에 연결해 처리합니다. 팡 지급, 환불, 고객 문의 대응, 부정 결제 방지와 법에 따른 거래 기록 보관에 사용합니다. 카드 번호 같은 결제 수단 정보는 Google 또는 Apple이 처리하며 판치기는 받지 않습니다.
+
 ### 기기에 저장하는 정보
 
 설정과 진행 캐시, 로컬 게임 기록은 앱의 기기 저장 공간에 보관됩니다. 서버 연결을 통해 저장하는 진행 정보는 위와 같이 서버에도 보관됩니다.
@@ -64,10 +68,12 @@ Google 로그인에는 Google 계정 식별 정보, 이메일 주소, 표시 이
 - Google AdMob·UMP: 광고 제공·측정, 동의 관리, 광고 보상 검증에 필요한 식별자·상호작용·진단 정보 처리.
 - Sentry: 위 오류 진단 정보와 설치별 무작위 식별자 처리.
 - Google Analytics for Firebase·BigQuery: 위 이용 기록의 수집·분석·보관. BigQuery 저장 위치는 서울 리전으로 설정되어 있으며, Google Analytics의 처리는 국외에서 이루어질 수 있습니다.
+- RevenueCat(RevenueCat, Inc., 미국): 구매 확인과 환불 상태 확인을 위해 게임 계정 식별자, 구매 내역, 앱 버전·OS·언어 등 앱·기기 정보와 접속 국가를 처리합니다. 상점에서 팡 가격을 불러오거나 구매할 때 암호화된 통신으로 전송되며, 보관과 삭제는 RevenueCat의 기준에 따릅니다.
+- Google Play·Apple App Store: 팡 결제와 취소·환불 처리.
 
 외부 서비스에 전달된 정보는 해당 서비스의 운영 위치와 개인정보 처리 기준에 따라 국외에서 처리될 수 있습니다. AWS 서울 리전 설정이 다른 외부 서비스의 국내 저장까지 의미하지는 않습니다. 보상형 광고를 선택하지 않거나 진단 전송을 꺼도, Google·Apple 로그인을 하지 않아도, 서버 연결을 사용하는 게스트 플레이에는 Firebase 익명 인증과 서버 저장이 사용됩니다.
 
-[Google 개인정보처리방침](https://policies.google.com/privacy), [Firebase 개인정보 및 보안 안내](https://firebase.google.com/support/privacy), [Apple 개인정보처리방침](https://www.apple.com/legal/privacy/), [AWS 개인정보처리방침](https://aws.amazon.com/privacy/), [Sentry 개인정보처리방침](https://sentry.io/privacy/), [Google 광고 정보 안내](https://policies.google.com/technologies/ads)를 확인할 수 있습니다.
+[Google 개인정보처리방침](https://policies.google.com/privacy), [Firebase 개인정보 및 보안 안내](https://firebase.google.com/support/privacy), [Apple 개인정보처리방침](https://www.apple.com/legal/privacy/), [AWS 개인정보처리방침](https://aws.amazon.com/privacy/), [Sentry 개인정보처리방침](https://sentry.io/privacy/), [RevenueCat 개인정보처리방침](https://www.revenuecat.com/privacy), [Google 광고 정보 안내](https://policies.google.com/technologies/ads)를 확인할 수 있습니다.
 
 ## 04 보관 및 파기
 
@@ -82,6 +88,8 @@ Google 로그인에는 Google 계정 식별 정보, 이메일 주소, 표시 이
 이미 전송된 광고·진단 정보는 각 제공자의 보관·삭제 기준에 따릅니다. Sentry 진단 정보는 설치별 식별자를 사용하므로 게임 계정 삭제만으로 함께 지워지지 않습니다. 관련 삭제 문의는 아래 연락처로 보내 주세요. 문의 정보는 요청 확인과 답변에 필요한 범위에서 처리합니다. 기기에 남은 로컬 정보와 별도 백업은 기기의 앱 데이터 삭제 기능 등으로 제거할 수 있습니다.
 
 이용 기록은 BigQuery에 60일 동안 보관합니다. Google Analytics에는 이벤트 기록을 2개월, 설치별 식별자와 관련된 정보를 마지막 이용 후 14개월까지 보관하도록 설정되어 있습니다. 이용 기록은 게임 계정과 연결되어 있지 않아 계정 삭제만으로 함께 지워지지 않습니다.
+
+유료 결제 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년 동안 보관합니다. 계정을 삭제해도 이 기록은 다른 정보와 분리해 이 기간 동안 보관한 뒤 파기합니다. 구매한 팡이 남아 있는 게스트 계정은 180일 동안 이용하지 않아도 자동으로 삭제하지 않습니다.
 
 ## 05 정보 보호
 
