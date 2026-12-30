@@ -7,7 +7,10 @@
       "namespace": "android_app",
       "package_name": "com.panchigi",
       "sha256_cert_fingerprints": [
-        "BC:B0:3B:16:D6:6D:D0:43:71:40:F3:F7:F0:8C:1D:CA:F9:45:40:14:81:F8:A1:A1:29:81:BE:EE:8A:DA:F4:B2"
+        "BC:B0:3B:16:D6:6D:D0:43:71:40:F3:F7:F0:8C:1D:CA:F9:45:40:14:81:F8:A1:A1:29:81:BE:EE:8A:DA:F4:B2",
+        "C3:BB:D3:7C:AA:B3:E7:AA:59:FF:E7:7A:F4:1F:2C:CC:33:CA:B2:48:33:B0:98:0F:8E:1E:86:B0:48:5E:85:43",
+        "02:D1:C6:A1:D0:C3:AF:B0:F7:8E:A0:DC:32:1A:2B:84:B4:05:DA:2D:F3:A8:15:51:69:20:7F:A5:E2:FB:B0:B7",
+        "5C:17:9B:E2:D1:24:D7:46:18:64:C9:99:2D:06:39:3A:96:FA:AF:94:05:C6:22:E1:EA:50:E0:D7:53:FD:07:61"
       ]
     }
   }

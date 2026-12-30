@@ -10,9 +10,9 @@ An app install does not preserve the invite; revisit this link or paste the code
 - Android package: com.panchigi (client ProjectSettings). Public Play lookup returned 404 on 2026-10-23.
 - iOS team and bundle: XF5CMG6QGW.com.panchigi (client ProjectSettings). Apple KR lookup returned resultCount 0.
 - The Google Play button opens the public listing (since 2026-12-26). The App Store button says 곧 출시돼요 until the iOS app is released.
-- assetlinks.json currently contains the locally read Windows debug signing certificate only.
-- TODO BEFORE PUBLICATION: add the Play App Signing SHA-256 from Play Console > App integrity/App signing;
-  local upload/debug keys do not establish trust for Play-installed apps. An upload certificate was not available locally.
+- assetlinks.json lists the Windows debug certificate (first entry) and, since 2026-12-31, the three SHA-256 values that
+  Play Console > Deep links asks for. Only those establish trust for Play-installed apps. If Play Console reports the
+  domain as not verified again, compare this list with the JSON it shows and press its re-check button.
 - The iOS App ID and signed provisioning profile must enable Associated Domains. After publication check the HTTPS AASA
   response (no redirect, correct JSON/MIME), Apple CDN ingestion, signed entitlements, and cold/warm activation on a device.
 - .nojekyll permits .well-known publication. Existing site content and association entries must be preserved in future changes.
